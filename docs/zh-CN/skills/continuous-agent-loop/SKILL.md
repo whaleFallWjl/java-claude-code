@@ -14,7 +14,7 @@ origin: ECC
 Start
   |
   +-- Need strict CI/PR control? -- yes --> continuous-pr
-  |                                    
+  |
   +-- Need RFC decomposition? -- yes --> rfc-dag
   |
   +-- Need exploratory parallel generation? -- yes --> infinite

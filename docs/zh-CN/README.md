@@ -1,4 +1,4 @@
-**语言：** English | [简体中文](../../README.zh-CN.md) | [繁體中文](../zh-TW/README.md) | [日本語](../ja-JP/README.md) | [한국어](../ko-KR/README.md)
+**语言：** English | [简体中文](../../README.zh-CN.md)
 
 # Everything Claude Code
 
@@ -11,13 +11,10 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Shell](https://img.shields.io/badge/-Shell-4EAA25?logo=gnu-bash\&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/-TypeScript-3178C6?logo=typescript\&logoColor=white)
-![Python](https://img.shields.io/badge/-Python-3776AB?logo=python\&logoColor=white)
-![Go](https://img.shields.io/badge/-Go-00ADD8?logo=go\&logoColor=white)
 ![Java](https://img.shields.io/badge/-Java-ED8B00?logo=openjdk\&logoColor=white)
-![Perl](https://img.shields.io/badge/-Perl-39457E?logo=perl\&logoColor=white)
 ![Markdown](https://img.shields.io/badge/-Markdown-000000?logo=markdown\&logoColor=white)
 
-> **50K+ stars** | **6K+ forks** | **30 contributors** | **5 languages supported** | **Anthropic Hackathon Winner**
+> **聚焦 Java 的工作流蒸馏版** | **Claude Code 插件** | **Anthropic 黑客马拉松获奖作品**
 
 ***
 
@@ -25,7 +22,7 @@
 
 **🌐 语言 / 语言 / 語言**
 
-[**English**](../../README.md) | [简体中文](../../README.zh-CN.md) | [繁體中文](../zh-TW/README.md) | [日本語](../ja-JP/README.md) | [한국어](../ko-KR/README.md)
+[**English**](../../README.md) | [简体中文](../../README.zh-CN.md)
 
 </div>
 
@@ -177,21 +174,19 @@ cd everything-claude-code
 npm install        # or: pnpm install | yarn install | bun install
 
 # macOS/Linux
-./install.sh typescript    # or python or golang or swift or php
-# ./install.sh typescript python golang swift php
-# ./install.sh --target cursor typescript
-# ./install.sh --target antigravity typescript
+./install.sh java
+# ./install.sh --target cursor java
+# ./install.sh --target antigravity java
 ```
 
 ```powershell
 # Windows PowerShell
-.\install.ps1 typescript   # or python or golang or swift or php
-# .\install.ps1 typescript python golang swift php
-# .\install.ps1 --target cursor typescript
-# .\install.ps1 --target antigravity typescript
+.\install.ps1 java
+# .\install.ps1 --target cursor java
+# .\install.ps1 --target antigravity java
 
 # npm-installed compatibility entrypoint also works cross-platform
-npx ecc-install typescript
+npx ecc-install java
 ```
 
 手动安装说明请参阅 `rules/` 文件夹中的 README。
@@ -209,7 +204,7 @@ npx ecc-install typescript
 /plugin list everything-claude-code@everything-claude-code
 ```
 
-✨ **搞定！** 你现在可以使用 28 个智能体、116 项技能和 59 个命令了。
+✨ **搞定！** 你现在可以使用 16 个智能体、47 项技能和 46 条面向 Java 交付流程与通用工程支持的命令了。
 
 ***
 
@@ -262,201 +257,23 @@ export ECC_DISABLED_HOOKS="pre:bash:tmux-reminder,post:edit:typecheck"
 
 ## 📦 包含内容
 
-此仓库是一个 **Claude Code 插件** - 可以直接安装或手动复制组件。
+这个仓库是一个 **Claude Code 插件**，现已蒸馏为 Java 工作流版本——保留 Java 专属能力，同时保留通用工作流基础设施。
 
 ```
 everything-claude-code/
 |-- .claude-plugin/   # 插件和市场清单
-|   |-- plugin.json         # 插件元数据和组件路径
-|   |-- marketplace.json    # 用于 /plugin marketplace add 的市场目录
-|
-|-- agents/           # 28 个用于委托任务的专用子代理
-|   |-- planner.md           # 功能实现规划
-|   |-- architect.md         # 系统设计决策
-|   |-- tdd-guide.md         # 测试驱动开发
-|   |-- code-reviewer.md     # 质量与安全审查
-|   |-- security-reviewer.md # 漏洞分析
-|   |-- build-error-resolver.md
-|   |-- e2e-runner.md        # Playwright 端到端测试
-|   |-- refactor-cleaner.md  # 无用代码清理
-|   |-- doc-updater.md       # 文档同步
-|   |-- docs-lookup.md       # 文档/API 查询
-|   |-- chief-of-staff.md    # 沟通分流与草稿生成
-|   |-- loop-operator.md     # 自动化循环执行
-|   |-- harness-optimizer.md # Harness 配置优化
-|   |-- cpp-reviewer.md      # C++ 代码审查
-|   |-- cpp-build-resolver.md # C++ 构建错误修复
-|   |-- go-reviewer.md       # Go 代码审查
-|   |-- go-build-resolver.md # Go 构建错误修复
-|   |-- python-reviewer.md   # Python 代码审查
-|   |-- database-reviewer.md # 数据库/Supabase 审查
-|   |-- typescript-reviewer.md # TypeScript/JavaScript 代码审查
-|   |-- java-reviewer.md     # Java/Spring Boot 代码审查
-|   |-- java-build-resolver.md # Java/Maven/Gradle 构建错误修复
-|   |-- kotlin-reviewer.md   # Kotlin/Android/KMP 代码审查
-|   |-- kotlin-build-resolver.md # Kotlin/Gradle 构建错误修复
-|   |-- rust-reviewer.md     # Rust 代码审查
-|   |-- rust-build-resolver.md # Rust 构建错误修复
-|   |-- pytorch-build-resolver.md # PyTorch/CUDA 训练错误修复
-|
-|-- skills/           # 工作流定义与领域知识
-|   |-- coding-standards/           # 语言最佳实践
-|   |-- clickhouse-io/              # ClickHouse 分析、查询与数据工程
-|   |-- backend-patterns/           # API、数据库与缓存模式
-|   |-- frontend-patterns/          # React、Next.js 模式
-|   |-- frontend-slides/            # HTML 幻灯片与 PPTX 转 Web 演示工作流（新增）
-|   |-- article-writing/            # 按指定风格撰写长文，避免通用 AI 语气（新增）
-|   |-- content-engine/             # 多平台内容生成与复用工作流（新增）
-|   |-- market-research/            # 带来源引用的市场、竞品与投资人研究（新增）
-|   |-- investor-materials/         # 融资演示文稿、单页材料、备忘录与财务模型（新增）
-|   |-- investor-outreach/          # 个性化融资沟通与跟进（新增）
-|   |-- continuous-learning/        # 从会话中自动提取模式（长文指南）
-|   |-- continuous-learning-v2/     # 基于直觉的学习与置信度评分
-|   |-- iterative-retrieval/        # 子代理渐进式上下文优化
-|   |-- strategic-compact/          # 手动压缩建议（长文指南）
-|   |-- tdd-workflow/               # TDD 方法论
-|   |-- security-review/            # 安全检查清单
-|   |-- eval-harness/               # 验证循环评估（长文指南）
-|   |-- verification-loop/          # 持续验证（长文指南）
-|   |-- videodb/                   # 视频与音频：导入、搜索、编辑、生成与流式处理（新增）
-|   |-- golang-patterns/            # Go 习惯用法与最佳实践
-|   |-- golang-testing/             # Go 测试模式、TDD 与基准测试
-|   |-- cpp-coding-standards/         # 基于 C++ Core Guidelines 的 C++ 编码规范（新增）
-|   |-- cpp-testing/                # 使用 GoogleTest 与 CMake/CTest 的 C++ 测试（新增）
-|   |-- django-patterns/            # Django 模式、模型与视图（新增）
-|   |-- django-security/            # Django 安全最佳实践（新增）
-|   |-- django-tdd/                 # Django TDD 工作流（新增）
-|   |-- django-verification/        # Django 验证循环（新增）
-|   |-- laravel-patterns/           # Laravel 架构模式（新增）
-|   |-- laravel-security/           # Laravel 安全最佳实践（新增）
-|   |-- laravel-tdd/                # Laravel TDD 工作流（新增）
-|   |-- laravel-verification/       # Laravel 验证循环（新增）
-|   |-- python-patterns/            # Python 习惯用法与最佳实践（新增）
-|   |-- python-testing/             # 使用 pytest 的 Python 测试（新增）
-|   |-- springboot-patterns/        # Java Spring Boot 模式（新增）
-|   |-- springboot-security/        # Spring Boot 安全（新增）
-|   |-- springboot-tdd/             # Spring Boot TDD（新增）
-|   |-- springboot-verification/    # Spring Boot 验证（新增）
-|   |-- configure-ecc/              # 交互式安装向导（新增）
-|   |-- security-scan/              # AgentShield 安全审计集成（新增）
-|   |-- java-coding-standards/     # Java 编码规范（新增）
-|   |-- jpa-patterns/              # JPA/Hibernate 模式（新增）
-|   |-- postgres-patterns/         # PostgreSQL 优化模式（新增）
-|   |-- nutrient-document-processing/ # 使用 Nutrient API 的文档处理（新增）
-|   |-- project-guidelines-example/   # 项目专用技能模板
-|   |-- database-migrations/         # 迁移模式（Prisma、Drizzle、Django、Go）（新增）
-|   |-- api-design/                  # REST API 设计、分页与错误响应（新增）
-|   |-- deployment-patterns/         # CI/CD、Docker、健康检查与回滚（新增）
-|   |-- docker-patterns/            # Docker Compose、网络、卷与容器安全（新增）
-|   |-- e2e-testing/                 # Playwright 端到端模式与页面对象模型（新增）
-|   |-- content-hash-cache-pattern/  # 文件处理中的 SHA-256 内容哈希缓存模式（新增）
-|   |-- cost-aware-llm-pipeline/     # LLM 成本优化、模型路由与预算跟踪（新增）
-|   |-- regex-vs-llm-structured-text/ # 文本解析决策框架：正则 vs LLM（新增）
-|   |-- swift-actor-persistence/     # 使用 Actor 的线程安全 Swift 数据持久化（新增）
-|   |-- swift-protocol-di-testing/   # 基于 Protocol 的依赖注入用于可测试 Swift 代码（新增）
-|   |-- search-first/               # 先调研后编码的工作流（新增）
-|   |-- skill-stocktake/            # 审计技能与命令质量（新增）
-|   |-- liquid-glass-design/         # iOS 26 Liquid Glass 设计系统（新增）
-|   |-- foundation-models-on-device/ # Apple 设备端 LLM（FoundationModels）（新增）
-|   |-- swift-concurrency-6-2/       # Swift 6.2 易用并发（新增）
-|   |-- perl-patterns/             # 现代 Perl 5.36+ 习惯用法与最佳实践（新增）
-|   |-- perl-security/             # Perl 安全模式、taint 模式与安全 I/O（新增）
-|   |-- perl-testing/              # 使用 Test2::V0、prove、Devel::Cover 的 Perl TDD（新增）
-|   |-- autonomous-loops/           # 自主循环模式：顺序流水线、PR 循环与 DAG 编排（新增）
-|   |-- plankton-code-quality/      # 使用 Plankton hooks 的编写期代码质量控制（新增）
-|
-|-- commands/         # 快速执行的斜杠命令
-|   |-- tdd.md              # /tdd - 测试驱动开发
-|   |-- plan.md             # /plan - 实现规划
-|   |-- e2e.md              # /e2e - 端到端测试生成
-|   |-- code-review.md      # /code-review - 质量审查
-|   |-- build-fix.md        # /build-fix - 修复构建错误
-|   |-- refactor-clean.md   # /refactor-clean - 无用代码清理
-|   |-- learn.md            # /learn - 会话中提取模式（长文指南）
-|   |-- learn-eval.md       # /learn-eval - 提取、评估并保存模式（新增）
-|   |-- checkpoint.md       # /checkpoint - 保存验证状态（长文指南）
-|   |-- verify.md           # /verify - 运行验证循环（长文指南）
-|   |-- setup-pm.md         # /setup-pm - 配置包管理器
-|   |-- go-review.md        # /go-review - Go 代码审查（新增）
-|   |-- go-test.md          # /go-test - Go TDD 工作流（新增）
-|   |-- go-build.md         # /go-build - 修复 Go 构建错误（新增）
-|   |-- skill-create.md     # /skill-create - 从 git 历史生成技能（新增）
-|   |-- instinct-status.md  # /instinct-status - 查看学习到的直觉（新增）
-|   |-- instinct-import.md  # /instinct-import - 导入直觉（新增）
-|   |-- instinct-export.md  # /instinct-export - 导出直觉（新增）
-|   |-- evolve.md           # /evolve - 将直觉聚类为技能
-|   |-- pm2.md              # /pm2 - PM2 服务生命周期管理（新增）
-|   |-- multi-plan.md       # /multi-plan - 多代理任务拆解（新增）
-|   |-- multi-execute.md    # /multi-execute - 编排的多代理工作流（新增）
-|   |-- multi-backend.md    # /multi-backend - 后端多服务编排（新增）
-|   |-- multi-frontend.md   # /multi-frontend - 前端多服务编排（新增）
-|   |-- multi-workflow.md   # /multi-workflow - 通用多服务工作流（新增）
-|   |-- orchestrate.md      # /orchestrate - 多代理协调
-|   |-- sessions.md         # /sessions - 会话历史管理
-|   |-- eval.md             # /eval - 按标准评估
-|   |-- test-coverage.md    # /test-coverage - 测试覆盖率分析
-|   |-- update-docs.md      # /update-docs - 更新文档
-|   |-- update-codemaps.md  # /update-codemaps - 更新代码映射
-|   |-- python-review.md    # /python-review - Python 代码审查（新增）
-|
-|-- rules/            # 必须遵循的规则（复制到 ~/.claude/rules/）
-|   |-- README.md            # 结构说明与安装指南
-|   |-- common/              # 与语言无关的原则
-|   |   |-- coding-style.md    # 不可变性与文件组织
-|   |   |-- git-workflow.md    # 提交格式与 PR 流程
-|   |   |-- testing.md         # TDD 与 80% 覆盖率要求
-|   |   |-- performance.md     # 模型选择与上下文管理
-|   |   |-- patterns.md        # 设计模式与骨架项目
-|   |   |-- hooks.md           # Hook 架构与 TodoWrite
-|   |   |-- agents.md          # 何时委托给子代理
-|   |   |-- security.md        # 强制安全检查
-|   |-- typescript/          # TypeScript/JavaScript 专用
-|   |-- python/              # Python 专用
-|   |-- golang/              # Go 专用
-|   |-- swift/               # Swift 专用
-|   |-- php/                 # PHP 专用（新增）
-|
+|-- agents/           # 16 个代理：Java 评审/构建修复 + 规划、评审、文档、循环、harness 等通用代理
+|-- skills/           # 47 个技能：Java/Spring/JPA 模式 + TDD、验证、调研、编排、规则蒸馏等通用工作流
+|-- commands/         # 46 条命令：Java 构建/评审/TDD 流程 + 编排、学习、会话、维护命令
+|-- rules/            # 通用规则 + Java 专属规则
 |-- hooks/            # 基于触发器的自动化
-|   |-- README.md                 # Hook 文档、示例与自定义指南
-|   |-- hooks.json                # 所有 Hook 配置（PreToolUse、PostToolUse、Stop 等）
-|   |-- memory-persistence/       # 会话生命周期 Hook（长文指南）
-|   |-- strategic-compact/        # 压缩建议（长文指南）
-|
-|-- scripts/          # 跨平台 Node.js 脚本（新增）
-|   |-- lib/                     # 公共工具
-|   |   |-- utils.js             # 跨平台文件/路径/系统工具
-|   |   |-- package-manager.js   # 包管理器检测与选择
-|   |-- hooks/                   # Hook 实现
-|   |   |-- session-start.js     # 会话开始时加载上下文
-|   |   |-- session-end.js       # 会话结束时保存状态
-|   |   |-- pre-compact.js       # 压缩前状态保存
-|   |   |-- suggest-compact.js   # 战略压缩建议
-|   |   |-- evaluate-session.js  # 从会话中提取模式
-|   |-- setup-package-manager.js # 交互式包管理器设置
-|
-|-- tests/            # 测试套件（新增）
-|   |-- lib/                     # 库测试
-|   |-- hooks/                   # Hook 测试
-|   |-- run-all.js               # 运行所有测试
-|
-|-- contexts/         # 动态系统提示上下文（长文指南）
-|   |-- dev.md              # 开发模式上下文
-|   |-- review.md           # 代码审查模式上下文
-|   |-- research.md         # 研究/探索模式上下文
-|
-|-- examples/         # 示例配置与会话
-|   |-- CLAUDE.md             # 项目级配置示例
-|   |-- user-CLAUDE.md        # 用户级配置示例
-|   |-- saas-nextjs-CLAUDE.md   # 实际 SaaS 示例（Next.js + Supabase + Stripe）
-|   |-- go-microservice-CLAUDE.md # 实际 Go 微服务示例（gRPC + PostgreSQL）
-|   |-- django-api-CLAUDE.md      # 实际 Django REST API 示例（DRF + Celery）
-|   |-- laravel-api-CLAUDE.md     # 实际 Laravel API 示例（PostgreSQL + Redis）（新增）
-|   |-- rust-api-CLAUDE.md        # 实际 Rust API 示例（Axum + SQLx + PostgreSQL）（新增）
-|
-|-- mcp-configs/      # MCP 服务器配置
-|   |-- mcp-servers.json    # GitHub、Supabase、Vercel、Railway 等
-|
-|-- marketplace.json  # 自托管市场配置（用于 /plugin marketplace add）
+|-- scripts/          # 为钩子和安装流程提供支持的跨平台 Node.js 脚本
+|-- tests/            # 脚本与集成测试套件
+|-- contexts/         # 动态系统提示注入上下文
+|-- examples/         # 项目级与用户级配置示例
+|-- mcp-configs/      # MCP 服务器配置预设
+|-- docs/             # 英文、简中、繁中、日文、韩文文档
+|-- marketplace.json  # 用于 /plugin marketplace add 的自托管市场配置
 ```
 
 ***
